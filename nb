@@ -1,0 +1,21 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# nb: runs netbird as root on Android from Termux. See https://github.com/OpenJarvisProject/netbird-termux
+# Every argument is passed on safely quoted, since su takes one command string.
+q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+cmd="/system/bin/sh /data/adb/netbird/nb-root.sh"
+for a in "$@"; do cmd="$cmd $(q "$a")"; done
+case "${1:-}" in
+	-h|--help|help)
+		cat <<'H'
+nb up [netbird up options]   start netbird and connect (e.g. nb up --setup-key KEY, nb up -m https://your.server)
+nb status [-d]               connection and peers
+nb down                      disconnect (the daemon keeps running)
+nb stop                      disconnect and stop the daemon
+nb restart                   restart the daemon
+nb log [lines]               the daemon's log
+nb <anything else>           passed to netbird (e.g. nb version, nb debug ...)
+Files: /data/adb/netbird (settings in state/, env file for NB_DNS="..." or other variables)
+H
+		exit 0 ;;
+esac
+exec su -c "$cmd"
