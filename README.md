@@ -37,13 +37,14 @@ nb log                          # the daemon's log
 nb help
 ```
 
-Anything else goes straight to `netbird` (`nb version`, `nb debug ...`).
+Anything else goes straight to netbird (`nb version`, `nb debug ...`). `netbird` is installed as another
+name for `nb`, so `netbird up`, `netbird status` and so on work as in Netbird's own docs.
 
 - The connection lasts until the phone restarts. To connect at boot, install Termux:Boot and put `nb up`
   in a script in `~/.termux/boot/`.
 - DNS servers netbird itself uses to reach its servers: 9.9.9.9 and 1.1.1.1. To change them, as root
   put `NB_DNS="192.168.1.1"` in `/data/adb/netbird/env`. Other Netbird environment variables can go there too.
-- To remove it: `nb stop`, then `su -c "rm -rf /data/adb/netbird"` and `rm $PREFIX/bin/nb`.
+- To remove it: `nb stop`, then `su -c "rm -rf /data/adb/netbird"` and `rm $PREFIX/bin/nb $PREFIX/bin/netbird`.
 
 ## Check that apps can reach your peers
 

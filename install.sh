@@ -46,6 +46,8 @@ running=no
 [ $running = yes ] && "$PREFIX/bin/nb" stop </dev/null >/dev/null 2>&1 || true
 su -c "mkdir -p $NB/state && chmod 700 $NB && cp '$tmp/netbird' '$tmp/nb-root.sh' $NB/ && chmod 700 $NB/netbird && chmod 600 $NB/nb-root.sh" </dev/null || die "couldn't install into $NB"
 cp "$tmp/nb" "$PREFIX/bin/nb" && chmod 755 "$PREFIX/bin/nb"
+# `netbird ...` works too, the same as `nb ...`.
+ln -sf "$PREFIX/bin/nb" "$PREFIX/bin/netbird"
 [ $running = yes ] && nb up </dev/null >/dev/null 2>&1 || true
 
 echo "netbird $ver installed. Connect with:"
