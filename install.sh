@@ -34,7 +34,7 @@ trap 'rm -rf "$tmp"' EXIT
 base=https://github.com/netbirdio/netbird/releases/download/v$ver
 tar=netbird_${ver}_linux_$arch.tar.gz
 echo "downloading netbird $ver ($arch)"
-curl -fsSL -o "$tmp/$tar" "$base/$tar" || die "couldn't download $base/$tar"
+curl -fL --progress-bar --connect-timeout 20 --retry 3 -o "$tmp/$tar" "$base/$tar" || die "couldn't download $base/$tar"
 curl -fsSL -o "$tmp/sums" "$base/netbird_${ver}_checksums.txt" || die "couldn't download the checksums"
 (cd "$tmp" && grep " $tar\$" sums | sha256sum -c - >/dev/null) || die "checksum mismatch for $tar"
 tar -xzf "$tmp/$tar" -C "$tmp" netbird
