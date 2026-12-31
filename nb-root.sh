@@ -12,6 +12,10 @@ RULE_PREF=5000
 VPN_NET=100.64.0.0/10
 
 export HOME="$NB" NB_STATE_DIR="$NB/state"
+# Android picks each connection's network (Wi-Fi, mobile) by the socket's mark. Netbird marks its own
+# sockets for its Linux routing, which Android then can't route ("network is unreachable"): leave
+# sockets unmarked and use Netbird's plain routing. (Can be changed in the env file.)
+export NB_USE_LEGACY_ROUTING=true NB_SKIP_SOCKET_MARK=true
 [ -f "$TERMUX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$TERMUX/etc/tls/cert.pem"
 [ -f "$NB/env" ] && . "$NB/env"
 

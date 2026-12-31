@@ -10,6 +10,9 @@ This sets those up for it:
   is a copy (links to the real files) plus a `resolv.conf`. The rest of Android doesn't see it.
 - **The tun device:** Android calls it `/dev/tun`; `/dev/net/tun` is linked to it.
 - **Settings and socket:** kept in `/data/adb/netbird` instead of `/etc`, `/var/lib` and `/var/run`.
+- **Socket marks:** Android chooses the network (Wi-Fi, mobile) for each connection by its socket mark,
+  and the marks Netbird sets for its own routing make Android refuse the connection ("network is
+  unreachable"). Netbird is started with `NB_USE_LEGACY_ROUTING=true` and `NB_SKIP_SOCKET_MARK=true`.
 - **Routing:** Android routes each app's traffic by its own rules and can skip an interface it didn't
   make, so a rule sends 100.64.0.0/10 (Netbird's addresses) to the main table, where `wt0`'s route is.
 
